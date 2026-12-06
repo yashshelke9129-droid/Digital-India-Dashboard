@@ -1,231 +1,173 @@
-<<<<<<< HEAD
-# 🇮🇳 Digital India Dashboard
+# Digital India Dashboard
 
-## 📌 Overview
+An interactive Streamlit dashboard exploring selected indicators associated with India's digital transformation across the years **2016–2025**. The application combines a small tabular dataset, data-cleaning and analysis notebooks, a simple internet-use trend extrapolation, and interactive visualisations.
 
-The **Digital India Dashboard** is a Data Science and Business Intelligence project that analyzes India's digital transformation from **2016 to 2025**.
+> **Data-quality and provenance note:** the repository contains a ten-row project dataset, but the checked-in CSV files do not document primary-source URLs or a complete source methodology for each indicator. Treat the values and resulting charts as project analysis inputs, not as independently verified official statistics. Verify original sources and definitions before using the figures in academic, policy, or business decisions.
 
-This project combines key indicators such as GDP growth, internet adoption, smartphone penetration, literacy rate, and UPI transactions to understand how technology has transformed India's economy and society.
+## Live dashboard
 
-The project includes data collection, cleaning, exploratory data analysis (EDA), forecasting, and an interactive Streamlit dashboard.
+https://digital-india-dashboard-ngvazdxdbefjr2vxvg8sse.streamlit.app/
 
----
+## Project overview
 
-## 🎯 Problem Statement
+The dashboard is organised around five indicators:
 
-**How has India changed over the last decade through digital transformation?**
+- GDP (`GDP_Billion`)
+- Internet users (`Internet_Users`)
+- UPI transactions (`UPI_Billion`)
+- Smartphone users (`Smartphone_Million`)
+- Literacy rate (`Literacy_Rate`)
 
-This project explores the growth of:
+It provides year and metric filters, KPI cards, trend charts, a correlation heatmap, an internet-user forecast chart, a tabular view, and a CSV download control.
 
-* 🌐 Internet Users
-* 💰 GDP
-* 💳 UPI Transactions
-* 📱 Smartphone Adoption
-* 📚 Literacy Rate
-
-and identifies trends, relationships, and future projections.
-
----
-
-## 🚀 Features
-
-### Data Collection
-
-* Dataset loading and validation
-* Data profiling
-* Summary reports
-
-### Data Cleaning
-
-* Missing value checks
-* Duplicate detection
-* Data type validation
-* Clean dataset generation
-
-### Exploratory Data Analysis (EDA)
-
-* GDP Growth Analysis
-* Internet Usage Trends
-* Smartphone Adoption Trends
-* UPI Transaction Analysis
-* Literacy Rate Growth
-* Correlation Analysis
-
-### Forecasting
-
-* Linear Regression Model
-* Internet User Forecast until 2030
-
-### Interactive Dashboard
-
-* KPI Cards
-* Growth Metrics
-* Interactive Charts
-* Forecast Visualization
-* Correlation Heatmap
-* Business Insights
-* Dataset Download Option
-
----
-
-## 🛠️ Technologies Used
-
-### Programming Language
-
-* Python
-
-### Data Analysis
-
-* Pandas
-* NumPy
-
-### Data Visualization
-
-* Matplotlib
-* Seaborn
-* Plotly
-
-### Machine Learning
-
-* Scikit-Learn
-
-### Dashboard Development
-
-* Streamlit
-
----
-
-## 📂 Project Structure
+## Repository structure
 
 ```text
 Digital-India-Dashboard/
-│
+├── dashboard/
+│   └── app.py
 ├── data/
 │   ├── raw/
+│   │   └── digital_india.csv
 │   └── processed/
-│
+│       ├── digital_india_cleaned.csv
+│       ├── collection_report.csv
+│       ├── cleaning_report.csv
+│       ├── analysis_summary.csv
+│       └── internet_forecast.csv
 ├── notebooks/
 │   ├── 01_data_collection.ipynb
 │   ├── 02_data_cleaning.ipynb
 │   ├── 03_analysis.ipynb
 │   └── 04_forecasting.ipynb
-│
-├── dashboard/
-│   └── app.py
-│
 ├── reports/
-│
-├── README.md
-│
-└── requirements.txt
+│   ├── dashboard_home.png
+│   ├── forecast_section.png
+│   └── heatmap.png
+├── requirements.txt
+└── README.md
 ```
 
----
+## Dashboard preview
 
-## 📊 Key Insights
+### Main dashboard
 
-### Internet Adoption
+![Digital India Dashboard](reports/dashboard_home.png)
 
-* Internet usage increased significantly between 2016 and 2025.
-* Digital connectivity expanded rapidly across India.
+### Internet forecast
 
-### Smartphone Growth
+![Internet forecast](reports/forecast_section.png)
 
-* Smartphone adoption showed strong growth and closely aligned with internet expansion.
+### Correlation analysis
 
-### UPI Revolution
+![Correlation heatmap](reports/heatmap.png)
 
-* UPI transactions experienced exponential growth.
-* India became one of the world's leading digital payment ecosystems.
+## Current dataset and recorded analysis
 
-### Economic Growth
+The raw CSV contains **10 annual rows**, from 2016 through 2025, and six columns: one year field and five indicators. The committed cleaning report records 10 rows, 6 columns, 0 missing values, and 0 duplicate rows for the processed dataset.
 
-* GDP increased alongside digital transformation.
-* Technology adoption contributed to economic development.
+The committed analysis summary gives these start/end values and percentage changes:
 
-### Digital Inclusion
+| Indicator | 2016 value | 2025 value | Recorded change |
+|---|---:|---:|---:|
+| Internet users | 27 | 75 | +177.78% |
+| GDP (billions; currency not specified in the CSV) | 2,290 | 4,200 | +83.41% |
+| UPI transactions (billions) | 0.02 | 160 | +799,900% |
+| Smartphone users (millions) | 300 | 900 | +200.00% |
+| Literacy rate | 74 | 79 | +6.76% |
 
-* Literacy rate improvements supported broader access to digital services.
+These percentages are calculated from the values stored in `data/processed/analysis_summary.csv`. In particular, the very large UPI percentage change reflects the small 2016 starting value; compare the absolute values and definitions as well as the percentage.
 
----
+### Column interpretation
 
-## 🔮 Forecasting
+| Column | Interpretation used by the dashboard |
+|---|---|
+| `Year` | Calendar year |
+| `GDP_Billion` | GDP value in billions; currency is not specified in the checked-in CSV |
+| `Internet_Users` | Internet-use value presented as a percentage in the dashboard |
+| `UPI_Billion` | UPI transaction volume in billions |
+| `Smartphone_Million` | Smartphone-user estimate in millions |
+| `Literacy_Rate` | Literacy-rate percentage |
 
-A Linear Regression model was used to forecast internet user growth through 2030.
+The repository does not currently include source citations or detailed operational definitions for every annual value. That is a material limitation of the dataset, even though the cleaning report records no missing or duplicate rows.
 
-The forecasting module helps visualize potential future trends in digital adoption.
+## Forecasting methodology and limitation
 
----
+The forecasting notebook uses **scikit-learn LinearRegression** on the historical `Year` and `Internet_Users` values, then saves projected values to `data/processed/internet_forecast.csv`.
 
-## 📸 Dashboard Preview
+Recorded projections:
 
-### Main Dashboard
+| Year | Projected internet-use value |
+|---|---:|
+| 2026 | 80.87 |
+| 2027 | 86.19 |
+| 2028 | 91.51 |
+| 2029 | 96.83 |
+| 2030 | 102.15 |
 
-(Add Screenshot Here)
+This is a simple linear extrapolation, not a causal model or a validated official forecast. The 2030 projection exceeds 100, which is a warning that the unconstrained linear model should not be interpreted literally as an internet-penetration percentage. The notebook does not provide a forecast uncertainty interval.
 
-### Forecasting Section
+## Technology stack
 
-(Add Screenshot Here)
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Plotly
+- scikit-learn
+- Streamlit
+- Jupyter Notebook
 
-### Correlation Analysis
+## Run locally
 
-(Add Screenshot Here)
+Use Python from the repository root.
 
----
+### 1. Create and activate a virtual environment
 
-## 📈 Business Value
+Windows PowerShell:
 
-This dashboard demonstrates how multiple socio-economic indicators can be integrated to analyze national digital transformation.
+```powershell
+python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+```
 
-The project showcases skills in:
-
-* Data Cleaning
-* Data Analysis
-* Data Visualization
-* Machine Learning
-* Dashboard Development
-* Business Intelligence
-
----
-
-## ▶️ Run the Project
-
-Install dependencies:
+macOS / Linux:
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
+source .venv/bin/activate
 ```
 
-Run Streamlit dashboard:
+### 2. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Start Streamlit
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
----
+Open the local URL printed by Streamlit, normally `http://localhost:8501`.
 
-## 👨‍💻 Author
+The dashboard loads its processed dataset and forecast from the repository's `data/processed/` directory using relative paths. Run it from the repository root.
 
-**Yash Shelke**
+## Reproduce the analysis
 
-TY BSc Computer Science Student
+The notebooks are numbered in the intended workflow:
 
-Aspiring Data Scientist | Python | Data Analytics | Machine Learning
+1. `01_data_collection.ipynb`
+2. `02_data_cleaning.ipynb`
+3. `03_analysis.ipynb`
+4. `04_forecasting.ipynb`
 
----
+Review notebook paths before running them: some saved notebook cells contain machine-specific local file paths. For reproducible execution on another computer, update those notebook paths to point to the repository's `data/` directory.
 
-## ⭐ Project Status
+## Recommended next improvements
 
-✅ Completed
-
-Future enhancements:
-
-* Real-world government datasets
-* State-wise digital transformation analysis
-* Advanced forecasting models
-* Geospatial visualizations
-* Cloud deployment
-=======
-# Digital-India-Dashboard
-🇮🇳 Interactive Data Science dashboard analyzing India's digital transformation through GDP growth, internet adoption, smartphone usage, literacy rate, UPI transactions, and forecasting using Python, Streamlit, Plotly, and Machine Learning.
->>>>>>> 522aa3562f4b160c2199c94405b2cd849f0b111e
+1. Add primary-source citations, retrieval dates, definitions, and units for every indicator and year.
+2. Identify the GDP currency and document whether each indicator is a percentage, count, or annual transaction volume.
+3. Replace unconstrained linear extrapolation with a method appropriate to bounded rates, and report uncertainty and validation results.
+4. Add automated checks for data ranges, units, and year continuity.
+5. Add source-level validation and clearly distinguish estimated values from official published statistics.
